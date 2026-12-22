@@ -157,7 +157,7 @@
             <i data-lucide="arrow-right" class="w-4 h-4 text-ghfau-tealBright"></i>
           </button>
           
-          <button id="mobile-menu-btn" type="button" class="lg:hidden p-2.5 rounded-xl text-slate-700 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-ghfau-teal" aria-label="Abrir menú">
+          <button id="mobile-menu-btn" type="button" class="lg:hidden p-2.5 rounded-xl text-slate-700 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-ghfau-teal" aria-label="Abrir menú" aria-expanded="false">
             <i data-lucide="menu" id="menu-icon-open" class="w-6 h-6"></i>
             <i data-lucide="x" id="menu-icon-close" class="w-6 h-6 hidden"></i>
           </button>
@@ -311,7 +311,7 @@
           </div>
         </div>
 
-        <!-- Guía Rápida de Exploración (Accesos directos a las otras vistas) -->
+        <!-- Guía Rápida de Exploración -->
         <div class="mt-16 pt-12 border-t border-slate-200/70">
           <div class="flex items-center justify-between mb-6">
             <div>
@@ -369,14 +369,14 @@
       </div>
     </section>
 
-    <!-- ==================== VISTA 2: NOSOTROS (OCULTA AL INICIO) ==================== -->
+    <!-- ==================== VISTA 2: NOSOTROS ==================== -->
     <section id="view-nosotros" class="page-view hidden fade-in pt-28 pb-20 bg-white">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start mb-16">
           <div class="lg:col-span-6 space-y-4">
             <span class="inline-block text-xs font-bold uppercase tracking-widest text-ghfau-teal bg-ghfau-tealSoft px-3.5 py-1.5 rounded-full">
-              ¿Quienes Somos?
+              ¿Quiénes Somos?
             </span>
             <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-ghfau-navy leading-tight">
               Aliado estratégico para la sostenibilidad de su institución de salud
@@ -554,7 +554,6 @@
           </div>
         </div>
 
-        <!-- Botón Siguiente Paso -->
         <div class="mt-12 flex justify-end">
           <button type="button" onclick="navigateTo('servicios')" class="inline-flex items-center gap-2 bg-ghfau-teal hover:bg-ghfau-tealBright text-white font-semibold px-6 py-3.5 rounded-xl shadow-md transition-all">
             <span>Continuar a Cartera de 21 Servicios</span>
@@ -565,7 +564,7 @@
       </div>
     </section>
 
-    <!-- ==================== VISTA 3: CARTERA DE SERVICIOS (OCULTA AL INICIO) ==================== -->
+    <!-- ==================== VISTA 3: CARTERA DE SERVICIOS ==================== -->
     <section id="view-servicios" class="page-view hidden fade-in pt-28 pb-20 bg-slate-50">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
@@ -581,7 +580,6 @@
           </p>
         </div>
 
-        <!-- Barra de Filtros y Buscador -->
         <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-card border border-slate-200/80 mb-8">
           <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
             <div class="flex flex-wrap gap-2" id="service-filters">
@@ -610,17 +608,14 @@
           </div>
         </div>
 
-        <!-- Grid de los 21 Servicios -->
         <div id="services-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
 
-        <!-- Mensaje vacío -->
         <div id="services-empty" class="hidden text-center py-12 bg-white rounded-2xl border border-slate-200">
           <i data-lucide="search-x" class="w-10 h-10 text-slate-400 mx-auto mb-2"></i>
           <p class="font-semibold text-ghfau-navy">No se encontraron servicios con ese criterio</p>
           <p class="text-sm text-slate-500 mt-1">Intenta con otra palabra clave o selecciona "Todos (21)".</p>
         </div>
 
-        <!-- Navegación Inferior -->
         <div class="mt-12 flex flex-wrap items-center justify-between gap-4">
           <button type="button" onclick="navigateTo('inicio')" class="inline-flex items-center gap-2 text-sm font-semibold text-slate-600 hover:text-ghfau-navy">
             <i data-lucide="arrow-left" class="w-4 h-4"></i>
@@ -635,7 +630,7 @@
       </div>
     </section>
 
-    <!-- ==================== VISTA 4: PLANES (OCULTA AL INICIO) ==================== -->
+    <!-- ==================== VISTA 4: PLANES ==================== -->
     <section id="view-planes" class="page-view hidden fade-in pt-28 pb-20 bg-white">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
@@ -889,7 +884,7 @@
       </div>
     </section>
 
-    <!-- ==================== VISTA 5: METODOLOGÍA Y KPIs (OCULTA AL INICIO) ==================== -->
+    <!-- ==================== VISTA 5: METODOLOGÍA Y KPIs ==================== -->
     <section id="view-metodologia" class="page-view hidden fade-in pt-28 pb-20 bg-slate-50">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
@@ -990,7 +985,7 @@
       </div>
     </section>
 
-    <!-- ==================== VISTA 6: CONTACTO (OCULTA AL INICIO) ==================== -->
+    <!-- ==================== VISTA 6: CONTACTO ==================== -->
     <section id="view-contacto" class="page-view hidden fade-in pt-28 pb-20 bg-white">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
@@ -1005,7 +1000,7 @@
                 Iniciemos la transformación de su institución
               </h2>
               <p class="text-slate-600 mt-3 text-sm sm:text-base leading-relaxed">
-                Contáctenos para coordinar una reunión ejecutiva o solicitar un diagnóstico inicial adaptado a las necesidades de su clínica, hospital o centro médico.
+                Contáctenos por correo o teléfono para coordinar una reunión ejecutiva o solicitar un diagnóstico inicial adaptado a las necesidades de su clínica, hospital o centro médico.
               </p>
             </div>
 
@@ -1036,6 +1031,18 @@
 
                 <div class="flex items-center gap-3">
                   <div class="w-9 h-9 rounded-xl bg-ghfau-tealSoft text-ghfau-teal flex items-center justify-center flex-shrink-0">
+                    <i data-lucide="mail" class="w-4 h-4"></i>
+                  </div>
+                  <div>
+                    <span class="block text-xs text-slate-500">Correo Corporativo</span>
+                    <a href="mailto:contacto@ghfaumedical.com" class="font-bold text-ghfau-navy hover:text-ghfau-teal transition-colors text-base break-all">
+                      contacto@ghfaumedical.com
+                    </a>
+                  </div>
+                </div>
+
+                <div class="flex items-center gap-3">
+                  <div class="w-9 h-9 rounded-xl bg-ghfau-tealSoft text-ghfau-teal flex items-center justify-center flex-shrink-0">
                     <i data-lucide="phone-call" class="w-4 h-4"></i>
                   </div>
                   <div>
@@ -1057,14 +1064,18 @@
                 </div>
               </div>
 
-              <div class="pt-2 grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <a href="tel:+18098518090" class="inline-flex items-center justify-center gap-2 bg-ghfau-navy hover:bg-ghfau-navyDark text-white font-semibold py-3 px-4 rounded-xl text-sm transition-all">
-                  <i data-lucide="phone" class="w-4 h-4"></i>
-                  <span>Llamar Ahora</span>
+              <div class="pt-2 grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                <a href="mailto:contacto@ghfaumedical.com" class="inline-flex items-center justify-center gap-2 bg-ghfau-navy hover:bg-ghfau-navyDark text-white font-semibold py-3 px-3 rounded-xl text-xs sm:text-sm transition-all">
+                  <i data-lucide="mail" class="w-4 h-4"></i>
+                  <span>Correo</span>
                 </a>
-                <a href="https://wa.me/18098518090?text=Hola%20GHFAU%20Medical%20Services,%20deseo%20informaci%C3%B3n%20sobre%20sus%20servicios%20de%20consultor%C3%ADa%20y%20diagn%C3%B3stico%20institucional." target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 bg-[#16A085] hover:bg-[#12876f] text-white font-semibold py-3 px-4 rounded-xl text-sm shadow-sm transition-all">
+                <a href="tel:+18098518090" class="inline-flex items-center justify-center gap-2 bg-slate-800 hover:bg-slate-900 text-white font-semibold py-3 px-3 rounded-xl text-xs sm:text-sm transition-all">
+                  <i data-lucide="phone" class="w-4 h-4"></i>
+                  <span>Llamar</span>
+                </a>
+                <a href="https://wa.me/18098518090?text=Hola%20GHFAU%20Medical%20Services,%20deseo%20informaci%C3%B3n%20sobre%20sus%20servicios%20de%20consultor%C3%ADa%20y%20diagn%C3%B3stico%20institucional." target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 bg-[#16A085] hover:bg-[#12876f] text-white font-semibold py-3 px-3 rounded-xl text-xs sm:text-sm shadow-sm transition-all">
                   <i data-lucide="message-circle" class="w-4 h-4"></i>
-                  <span>WhatsApp Directo</span>
+                  <span>WhatsApp</span>
                 </a>
               </div>
             </div>
@@ -1074,16 +1085,22 @@
             <div class="bg-white rounded-3xl p-6 sm:p-9 shadow-soft border border-slate-200/90">
               <div class="mb-6">
                 <h3 class="font-display font-bold text-2xl text-ghfau-navy">Solicitar Diagnóstico o Cotización</h3>
-                <p class="text-sm text-slate-500 mt-1">Complete los datos de su institución para preparar una propuesta personalizada.</p>
+                <p class="text-sm text-slate-500 mt-1">
+                  El envío se despacha directamente a <strong class="text-ghfau-navy">contacto@ghfaumedical.com</strong>.
+                </p>
               </div>
 
-              <form id="diagnostic-form" class="space-y-5" novalidate>
+              <form id="diagnostic-form" action="https://formsubmit.co/ajax/6a31244e2373ebda2012461e6974273e" method="POST" class="space-y-5" novalidate>
+                <input type="hidden" name="_subject" id="form-subject" value="Nueva solicitud de diagnóstico - GHFAU Medical Services" />
+                <input type="hidden" name="_template" value="table" />
+                <input type="hidden" name="_captcha" value="false" />
+
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
                   <div>
                     <label for="contact-name" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
                       Nombre y Cargo del Solicitante *
                     </label>
-                    <input type="text" id="contact-name" required placeholder="Ej. Dr. Carlos Méndez - Director Médico"
+                    <input type="text" id="contact-name" name="solicitante" required placeholder="Ej. Dr. Carlos Méndez - Director Médico"
                            class="w-full px-4 py-3 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-ghfau-teal focus:bg-white transition-all" />
                   </div>
 
@@ -1091,17 +1108,25 @@
                     <label for="institution-name" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
                       Nombre de la Institución *
                     </label>
-                    <input type="text" id="institution-name" required placeholder="Ej. Centro Médico Integral..."
+                    <input type="text" id="institution-name" name="institucion" required placeholder="Ej. Centro Médico Integral..."
                            class="w-full px-4 py-3 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-ghfau-teal focus:bg-white transition-all" />
                   </div>
                 </div>
 
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+                  <div>
+                    <label for="contact-email" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+                      Correo Electrónico *
+                    </label>
+                    <input type="email" id="contact-email" name="email" required placeholder="direccion@clinica.com"
+                           class="w-full px-4 py-3 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-ghfau-teal focus:bg-white transition-all" />
+                  </div>
+
                   <div>
                     <label for="contact-phone" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
                       Teléfono / WhatsApp *
                     </label>
-                    <input type="tel" id="contact-phone" required placeholder="Ej. 809-000-0000"
+                    <input type="tel" id="contact-phone" name="telefono" required placeholder="Ej. 809-000-0000"
                            class="w-full px-4 py-3 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-ghfau-teal focus:bg-white transition-all" />
                   </div>
 
@@ -1109,7 +1134,7 @@
                     <label for="institution-type" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
                       Tipo de Institución
                     </label>
-                    <select id="institution-type" class="w-full px-4 py-3 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-ghfau-teal focus:bg-white transition-all">
+                    <select id="institution-type" name="tipo_institucion" class="w-full px-4 py-3 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-ghfau-teal focus:bg-white transition-all">
                       <option value="Clínica Privada">Clínica Privada</option>
                       <option value="Hospital">Hospital</option>
                       <option value="Centro Diagnóstico / Especializado">Centro Diagnóstico / Especializado</option>
@@ -1124,7 +1149,7 @@
                     <label for="plan-interest" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
                       Línea / Plan de Interés
                     </label>
-                    <select id="plan-interest" class="w-full px-4 py-3 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-ghfau-teal focus:bg-white transition-all">
+                    <select id="plan-interest" name="plan_interes" class="w-full px-4 py-3 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-ghfau-teal focus:bg-white transition-all">
                       <option value="Diagnóstico Inicial / Por Definir">Diagnóstico Inicial / Por Definir</option>
                       <option value="Standard">Plan STANDARD (Nivel Inicial)</option>
                       <option value="Premium">Plan PREMIUM (Nivel Intermedio - 3 Meses)</option>
@@ -1137,7 +1162,7 @@
                     <label for="priority-area" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
                       Área Prioritaria
                     </label>
-                    <select id="priority-area" class="w-full px-4 py-3 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-ghfau-teal focus:bg-white transition-all">
+                    <select id="priority-area" name="area_prioritaria" class="w-full px-4 py-3 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-ghfau-teal focus:bg-white transition-all">
                       <option value="Reducción de Glosas y Auditoría">Reducción de Glosas y Auditoría</option>
                       <option value="Facturación y Recaudación">Facturación y Recaudación</option>
                       <option value="Contratación y Tarifas con ARS">Contratación y Tarifas con ARS</option>
@@ -1152,16 +1177,16 @@
                   <label for="contact-notes" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
                     Breve descripción de su necesidad (Opcional)
                   </label>
-                  <textarea id="contact-notes" rows="3" placeholder="Cuéntenos brevemente los retos actuales de su institución..."
+                  <textarea id="contact-notes" name="mensaje" rows="3" placeholder="Cuéntenos brevemente los retos actuales de su institución..."
                             class="w-full px-4 py-3 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-ghfau-teal focus:bg-white transition-all"></textarea>
                 </div>
 
                 <div id="form-feedback" class="hidden rounded-2xl p-4 text-sm"></div>
 
                 <div class="flex flex-col sm:flex-row gap-3 pt-1">
-                  <button type="submit" class="flex-1 inline-flex items-center justify-center gap-2 bg-ghfau-navy hover:bg-ghfau-navyDark text-white font-semibold py-3.5 px-6 rounded-xl shadow-md transition-all">
+                  <button type="submit" id="submit-btn" class="flex-1 inline-flex items-center justify-center gap-2 bg-ghfau-navy hover:bg-ghfau-navyDark disabled:opacity-60 text-white font-semibold py-3.5 px-6 rounded-xl shadow-md transition-all">
                     <i data-lucide="send" class="w-4 h-4 text-ghfau-tealBright"></i>
-                    <span>Registrar Solicitud</span>
+                    <span>Enviar por Correo</span>
                   </button>
                   <button type="button" onclick="sendViaWhatsApp()" class="inline-flex items-center justify-center gap-2 bg-ghfau-teal hover:bg-ghfau-tealBright text-white font-semibold py-3.5 px-6 rounded-xl shadow-md transition-all">
                     <i data-lucide="message-square" class="w-4 h-4"></i>
@@ -1225,6 +1250,10 @@
           <p class="text-xs text-slate-400">Gerente General</p>
           <div class="pt-1 space-y-1.5 text-sm">
             <p class="flex items-center gap-2">
+              <i data-lucide="mail" class="w-4 h-4 text-ghfau-tealBright"></i>
+              <a href="mailto:contacto@ghfaumedical.com" class="hover:text-white font-semibold break-all">contacto@ghfaumedical.com</a>
+            </p>
+            <p class="flex items-center gap-2">
               <i data-lucide="phone" class="w-4 h-4 text-ghfau-tealBright"></i>
               <a href="tel:+18098518090" class="hover:text-white font-semibold">809-851-8090</a>
             </p>
@@ -1251,18 +1280,15 @@
 
     // SISTEMA DE NAVEGACIÓN POR VISTAS (SPA)
     function navigateTo(viewId) {
-      // 1. Ocultar todas las vistas
       document.querySelectorAll('.page-view').forEach(section => {
         section.classList.add('hidden');
       });
 
-      // 2. Mostrar la vista seleccionada
       const targetView = document.getElementById(`view-${viewId}`);
       if (targetView) {
         targetView.classList.remove('hidden');
       }
 
-      // 3. Actualizar estado activo en el menú Desktop
       document.querySelectorAll('.nav-btn').forEach(btn => {
         if (btn.getAttribute('data-nav') === viewId) {
           btn.classList.remove('border-transparent');
@@ -1273,15 +1299,8 @@
         }
       });
 
-      // 4. Cerrar menú móvil si está abierto
-      const mobileMenu = document.getElementById('mobile-menu');
-      const iconOpen = document.getElementById('menu-icon-open');
-      const iconClose = document.getElementById('menu-icon-close');
-      mobileMenu.classList.add('hidden');
-      iconOpen.classList.remove('hidden');
-      iconClose.classList.add('hidden');
+      setMobileMenuState(false);
 
-      // 5. Subir suavemente al inicio de la página
       window.scrollTo({ top: 0, behavior: 'smooth' });
       lucide.createIcons();
     }
@@ -1292,11 +1311,16 @@
     const iconOpen = document.getElementById('menu-icon-open');
     const iconClose = document.getElementById('menu-icon-close');
 
+    function setMobileMenuState(isOpen) {
+      mobileMenu.classList.toggle('hidden', !isOpen);
+      iconOpen.classList.toggle('hidden', isOpen);
+      iconClose.classList.toggle('hidden', !isOpen);
+      mobileMenuBtn.setAttribute('aria-expanded', String(isOpen));
+    }
+
     mobileMenuBtn.addEventListener('click', () => {
       const isHidden = mobileMenu.classList.contains('hidden');
-      mobileMenu.classList.toggle('hidden', !isHidden);
-      iconOpen.classList.toggle('hidden', isHidden);
-      iconClose.classList.toggle('hidden', !isHidden);
+      setMobileMenuState(isHidden);
     });
 
     // Interactividad de Pilares en el Hero
@@ -1460,13 +1484,11 @@
 
     renderServices();
 
-    // Seleccionar Plan y navegar a Contacto
     function selectPlanAndNavigate(planName) {
       document.getElementById('plan-interest').value = planName;
       navigateTo('contacto');
     }
 
-    // Tabla Comparativa
     let tableVisible = true;
     function toggleComparisonTable() {
       const wrapper = document.getElementById('comparison-table-wrapper');
@@ -1479,7 +1501,6 @@
       lucide.createIcons();
     }
 
-    // Tablero KPI
     const kpiCatalog = {
       facturacion: [
         { title: "Porcentaje de Glosas", desc: "Relación entre el monto objetado por las ARS y el total facturado en el período.", tag: "Control Preventivo", icon: "percent" },
@@ -1536,48 +1557,139 @@
 
     selectKpiArea('facturacion');
 
-    // Formulario de Solicitud
+    // Formulario con envío a contacto@ghfaumedical.com vía FormSubmit AJAX (token activado)
     const form = document.getElementById('diagnostic-form');
     const feedback = document.getElementById('form-feedback');
+    const submitBtn = document.getElementById('submit-btn');
 
-    function showFeedback(message, isSuccess) {
-      feedback.classList.remove('hidden', 'bg-red-50', 'text-red-700', 'border-red-200', 'bg-ghfau-tealSoft', 'text-ghfau-navy', 'border-ghfau-teal');
-      if (isSuccess) {
-        feedback.classList.add('bg-ghfau-tealSoft', 'text-ghfau-navy', 'border', 'border-ghfau-teal');
-      } else {
-        feedback.classList.add('bg-red-50', 'text-red-700', 'border', 'border-red-200');
-      }
-      feedback.innerHTML = message;
+    function setSubmitLoading(isLoading) {
+      submitBtn.disabled = isLoading;
+      submitBtn.innerHTML = isLoading
+        ? '<i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i><span>Enviando...</span>'
+        : '<i data-lucide="send" class="w-4 h-4 text-ghfau-tealBright"></i><span>Enviar por Correo</span>';
+      lucide.createIcons();
     }
 
-    form.addEventListener('submit', (e) => {
+    function showFeedback(message, isSuccess) {
+      feedback.classList.remove(
+        'hidden', 'bg-red-50', 'text-red-700', 'border-red-200',
+        'bg-ghfau-tealSoft', 'text-ghfau-navy', 'border-ghfau-teal'
+      );
+      feedback.classList.add(
+        ...(isSuccess
+          ? ['bg-ghfau-tealSoft', 'text-ghfau-navy', 'border', 'border-ghfau-teal']
+          : ['bg-red-50', 'text-red-700', 'border', 'border-red-200'])
+      );
+      feedback.innerHTML = message;
+      lucide.createIcons();
+    }
+
+    function buildMailtoFallback(payload) {
+      const subject = encodeURIComponent(`Solicitud de diagnóstico - ${payload.institucion}`);
+      const body = encodeURIComponent(
+        `Solicitante: ${payload.solicitante}\n` +
+        `Institución: ${payload.institucion} (${payload.tipo_institucion})\n` +
+        `Correo: ${payload.email}\n` +
+        `Teléfono: ${payload.telefono}\n` +
+        `Plan: ${payload.plan_interes}\n` +
+        `Área prioritaria: ${payload.area_prioritaria}\n` +
+        `Detalle: ${payload.mensaje}`
+      );
+      return `mailto:contacto@ghfaumedical.com?subject=${subject}&body=${body}`;
+    }
+
+    form.addEventListener('submit', async (e) => {
       e.preventDefault();
+
       const name = document.getElementById('contact-name').value.trim();
       const institution = document.getElementById('institution-name').value.trim();
+      const email = document.getElementById('contact-email').value.trim();
       const phone = document.getElementById('contact-phone').value.trim();
+      const instType = document.getElementById('institution-type').value;
       const plan = document.getElementById('plan-interest').value;
       const area = document.getElementById('priority-area').value;
+      const notes = document.getElementById('contact-notes').value.trim();
 
-      if (!name || !institution || !phone) {
-        showFeedback('<strong>Por favor complete los campos obligatorios:</strong> Nombre, Institución y Teléfono de contacto.', false);
+      const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+      if (!name || !institution || !emailValid || !phone) {
+        showFeedback(
+          '<strong>Complete los campos obligatorios:</strong> Nombre, Institución, un correo electrónico válido y Teléfono.',
+          false
+        );
         return;
       }
 
-      showFeedback(`
-        <div class="flex items-start gap-3">
-          <i data-lucide="check-circle-2" class="w-5 h-5 text-ghfau-teal flex-shrink-0 mt-0.5"></i>
-          <div>
-            <strong>¡Solicitud registrada con éxito para ${institution}!</strong><br/>
-            Nuestro equipo ejecutivo liderado por la <strong>Dra. Inocencia Romeris Paula de Asencio</strong> evaluará su requerimiento (<strong>${plan}</strong> - ${area}) y le contactará al <strong>${phone}</strong>. También puede iniciar conversación inmediata haciendo clic en <em>"Enviar por WhatsApp"</em>.
+      const payload = {
+        solicitante: name,
+        institucion: institution,
+        email,
+        _replyto: email,
+        telefono: phone,
+        tipo_institucion: instType,
+        plan_interes: plan,
+        area_prioritaria: area,
+        mensaje: notes || 'Sin detalle adicional',
+        _subject: `Solicitud de diagnóstico (${plan}) - ${institution}`,
+        _template: 'table',
+        _captcha: 'false'
+      };
+
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 12000);
+
+      setSubmitLoading(true);
+
+      try {
+        const res = await fetch(form.action, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+          },
+          body: JSON.stringify(payload),
+          signal: controller.signal
+        });
+
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || data.success === 'false' || data.success === false) {
+          throw new Error(data.message || 'No se pudo completar el envío.');
+        }
+
+        showFeedback(`
+          <div class="flex items-start gap-3">
+            <i data-lucide="check-circle-2" class="w-5 h-5 text-ghfau-teal flex-shrink-0 mt-0.5"></i>
+            <div>
+              <strong>¡Solicitud enviada a contacto@ghfaumedical.com!</strong><br/>
+              Hemos recibido los datos de <strong>${institution}</strong> (${plan} - ${area}). Nuestro equipo ejecutivo le contactará a la brevedad.
+            </div>
           </div>
-        </div>
-      `, true);
-      lucide.createIcons();
+        `, true);
+        form.reset();
+      } catch (err) {
+        const mailtoHref = buildMailtoFallback(payload);
+        const reason = err.name === 'AbortError'
+          ? 'La conexión tardó demasiado en responder.'
+          : 'No se pudo completar el envío automático desde el navegador.';
+
+        showFeedback(`
+          <div class="flex items-start gap-3">
+            <i data-lucide="alert-circle" class="w-5 h-5 text-red-600 flex-shrink-0 mt-0.5"></i>
+            <div>
+              <strong>${reason}</strong><br/>
+              Puede despacharlo directamente en <a href="${mailtoHref}" class="underline font-semibold">contacto@ghfaumedical.com</a> o usar <em>"Enviar por WhatsApp"</em>.
+            </div>
+          </div>
+        `, false);
+      } finally {
+        clearTimeout(timer);
+        setSubmitLoading(false);
+      }
     });
 
     function sendViaWhatsApp() {
       const name = document.getElementById('contact-name').value.trim() || 'No especificado';
       const institution = document.getElementById('institution-name').value.trim() || 'No especificada';
+      const email = document.getElementById('contact-email').value.trim() || 'No especificado';
       const instType = document.getElementById('institution-type').value;
       const plan = document.getElementById('plan-interest').value;
       const area = document.getElementById('priority-area').value;
@@ -1586,6 +1698,7 @@
       let msg = `Hola *GHFAU MEDICAL SERVICES, SRL*, solicito información para un diagnóstico institucional:%0A%0A`;
       msg += `• *Solicitante:* ${encodeURIComponent(name)}%0A`;
       msg += `• *Institución:* ${encodeURIComponent(institution)} (${encodeURIComponent(instType)})%0A`;
+      msg += `• *Correo:* ${encodeURIComponent(email)}%0A`;
       msg += `• *Plan de interés:* ${encodeURIComponent(plan)}%0A`;
       msg += `• *Área prioritaria:* ${encodeURIComponent(area)}%0A`;
       if (notes) {
