@@ -1557,10 +1557,11 @@
 
     selectKpiArea('facturacion');
 
-    // Formulario con envío a contacto@ghfaumedical.com vía FormSubmit AJAX (token activado)
+    // Formulario con FormData (sin preflight JSON) + respaldo POST nativo directo
     const form = document.getElementById('diagnostic-form');
     const feedback = document.getElementById('form-feedback');
     const submitBtn = document.getElementById('submit-btn');
+    let lastPayload = null;
 
     function setSubmitLoading(isLoading) {
       submitBtn.disabled = isLoading;
@@ -1598,6 +1599,51 @@
       return `mailto:contacto@ghfaumedical.com?subject=${subject}&body=${body}`;
     }
 
+    function submitNativePostFallback() {
+      const payload = lastPayload || {
+        solicitante: document.getElementById('contact-name').value.trim(),
+        institucion: document.getElementById('institution-name').value.trim(),
+        email: document.getElementById('contact-email').value.trim(),
+        telefono: document.getElementById('contact-phone').value.trim(),
+        tipo_institucion: document.getElementById('institution-type').value,
+        plan_interes: document.getElementById('plan-interest').value,
+        area_prioritaria: document.getElementById('priority-area').value,
+        mensaje: document.getElementById('contact-notes').value.trim() || 'Sin detalle adicional'
+      };
+
+      const nativeForm = document.createElement('form');
+      nativeForm.method = 'POST';
+      nativeForm.action = 'https://formsubmit.co/contacto@ghfaumedical.com';
+      nativeForm.style.display = 'none';
+
+      const fields = {
+        solicitante: payload.solicitante,
+        institucion: payload.institucion,
+        email: payload.email,
+        _replyto: payload.email,
+        telefono: payload.telefono,
+        tipo_institucion: payload.tipo_institucion,
+        plan_interes: payload.plan_interes,
+        area_prioritaria: payload.area_prioritaria,
+        mensaje: payload.mensaje,
+        _subject: `Solicitud de diagnóstico (${payload.plan_interes}) - ${payload.institucion}`,
+        _template: 'table',
+        _captcha: 'false',
+        _next: window.location.href
+      };
+
+      Object.entries(fields).forEach(([key, value]) => {
+        const input = document.createElement('input');
+        input.type = 'hidden';
+        input.name = key;
+        input.value = value;
+        nativeForm.appendChild(input);
+      });
+
+      document.body.appendChild(nativeForm);
+      nativeForm.submit();
+    }
+
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
 
@@ -1633,20 +1679,21 @@
         _template: 'table',
         _captcha: 'false'
       };
+      lastPayload = payload;
+
+      const formData = new FormData();
+      Object.entries(payload).forEach(([key, value]) => formData.append(key, value));
 
       const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), 12000);
+      const timer = setTimeout(() => controller.abort(), 20000);
 
       setSubmitLoading(true);
 
       try {
         const res = await fetch(form.action, {
           method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'Accept': 'application/json'
-          },
-          body: JSON.stringify(payload),
+          headers: { 'Accept': 'application/json' },
+          body: formData,
           signal: controller.signal
         });
 
@@ -1668,15 +1715,31 @@
       } catch (err) {
         const mailtoHref = buildMailtoFallback(payload);
         const reason = err.name === 'AbortError'
-          ? 'La conexión tardó demasiado en responder.'
-          : 'No se pudo completar el envío automático desde el navegador.';
+          ? 'La conexión AJAX tardó demasiado en responder desde este dominio.'
+          : 'No se pudo completar el envío AJAX desde el navegador.';
 
         showFeedback(`
-          <div class="flex items-start gap-3">
-            <i data-lucide="alert-circle" class="w-5 h-5 text-red-600 flex-shrink-0 mt-0.5"></i>
-            <div>
-              <strong>${reason}</strong><br/>
-              Puede despacharlo directamente en <a href="${mailtoHref}" class="underline font-semibold">contacto@ghfaumedical.com</a> o usar <em>"Enviar por WhatsApp"</em>.
+          <div class="space-y-3">
+            <div class="flex items-start gap-3">
+              <i data-lucide="alert-circle" class="w-5 h-5 text-red-600 flex-shrink-0 mt-0.5"></i>
+              <div>
+                <strong>${reason}</strong><br/>
+                Use el envío directo para activar o despachar su solicitud a <strong>contacto@ghfaumedical.com</strong>, abrir su correo o enviar por WhatsApp.
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-2 pl-8">
+              <button type="button" onclick="submitNativePostFallback()" class="inline-flex items-center gap-1.5 bg-red-600 hover:bg-red-700 text-white font-semibold px-3.5 py-2 rounded-lg text-xs transition-all">
+                <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                <span>Enviar directo (POST)</span>
+              </button>
+              <a href="${mailtoHref}" class="inline-flex items-center gap-1.5 bg-white hover:bg-red-100 text-red-700 border border-red-300 font-semibold px-3.5 py-2 rounded-lg text-xs transition-all">
+                <i data-lucide="mail" class="w-3.5 h-3.5"></i>
+                <span>Abrir correo</span>
+              </a>
+              <button type="button" onclick="sendViaWhatsApp()" class="inline-flex items-center gap-1.5 bg-ghfau-teal hover:bg-ghfau-tealBright text-white font-semibold px-3.5 py-2 rounded-lg text-xs transition-all">
+                <i data-lucide="message-square" class="w-3.5 h-3.5"></i>
+                <span>WhatsApp</span>
+              </button>
             </div>
           </div>
         `, false);
